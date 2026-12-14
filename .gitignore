@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# Node / frontend
+node_modules/
+frontend/dist/
+.tmp-*/
+*.log
+npm-debug.log*
+
+# Runtime data (regenerated while the app runs)
+data/emb_cache.json
+data/added.json
+data/unanswered.json
+data/s1.json
+data/server.log
+data/server.out
+
+# Local screenshots and scratch
+shot*.png
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

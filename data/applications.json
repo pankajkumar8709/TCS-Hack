@@ -1,0 +1,1200 @@
+[
+ {
+  "id": "A01",
+  "name": "Predictive Maintenance for Rotating Machinery",
+  "branches": [
+   "Mechanical",
+   "Electrical"
+  ],
+  "description": "Uses vibration, temperature and acoustic sensor streams from motors, pumps, gearboxes and bearings to predict failures before they happen.",
+  "what_it_does": "Learns the normal vibration signature of a machine, flags drift, and estimates remaining useful life so maintenance is scheduled just in time.",
+  "data_used": "Accelerometer signals, FFT spectra, bearing fault datasets, temperature logs",
+  "technique": "Anomaly detection, 1D CNN, LSTM, random forest on spectral features",
+  "example_use": "Illustrative: a plant monitors gearbox vibration to avoid unplanned line stoppage",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "vibration",
+   "FFT spectrum",
+   "bearing faults",
+   "remaining useful life",
+   "condition monitoring"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Predictive Maintenance for Rotating Machinery",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Anomaly detection model for Predictive Maintenance for Rotating Machinery",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Predictive Maintenance for Rotating Machinery",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A02",
+  "name": "Computer-Vision Weld and Surface Defect Detection",
+  "branches": [
+   "Mechanical",
+   "Civil"
+  ],
+  "description": "Cameras inspect welds, castings, machined parts and steel surfaces and classify defects such as cracks, porosity and scratches.",
+  "what_it_does": "Detects and localises surface defects in real time on a production line, replacing slow manual visual inspection.",
+  "data_used": "Labelled images of welds and metal surfaces (e.g. NEU steel defect style datasets)",
+  "technique": "CNN image classification, YOLO object detection, transfer learning",
+  "example_use": "Illustrative: automated inspection of welded chassis joints",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "surface defects",
+   "image classification",
+   "object detection",
+   "quality inspection",
+   "welding"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Computer-Vision Weld and Surface Defect Detection",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline CNN image classification model for Computer-Vision Weld and Surface Defect Detection",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Computer-Vision Weld and Surface Defect Detection",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A03",
+  "name": "Generative Design and AI Topology Optimization",
+  "branches": [
+   "Mechanical",
+   "Civil"
+  ],
+  "description": "Algorithms propose lightweight, strong part shapes from loads, constraints and material limits instead of a human drawing each design.",
+  "what_it_does": "Explores thousands of geometries under stress, mass and manufacturing constraints and returns optimised structures such as brackets and truss layouts.",
+  "data_used": "Load cases, boundary conditions, material properties, FEA results",
+  "technique": "Neural topology optimization, generative models, evolutionary algorithms",
+  "example_use": "Illustrative: lightweight aircraft or automotive bracket design",
+  "difficulty": "Advanced",
+  "concepts": [
+   "topology optimization",
+   "stress analysis",
+   "lightweight design",
+   "constraints",
+   "truss structures"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Generative Design and AI Topology Optimization",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Neural topology optimization model for Generative Design and AI Topology Optimization",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Generative Design and AI Topology Optimization",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A04",
+  "name": "Surrogate Models for CFD and FEA Simulation",
+  "branches": [
+   "Mechanical",
+   "Chemical",
+   "Civil"
+  ],
+  "description": "A neural network learns from past simulations to predict fluid flow, heat transfer or stress fields in milliseconds instead of hours.",
+  "what_it_does": "Replaces slow physics solver runs with a fast learned approximation for design exploration and optimisation.",
+  "data_used": "Simulation input/output pairs, mesh data, boundary conditions",
+  "technique": "Regression networks, physics-informed neural networks, Gaussian processes",
+  "example_use": "Illustrative: quick prediction of pressure drop across heat exchanger designs",
+  "difficulty": "Advanced",
+  "concepts": [
+   "CFD",
+   "FEA",
+   "surrogate model",
+   "heat transfer",
+   "pressure drop"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Surrogate Models for CFD and FEA Simulation",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Regression networks model for Surrogate Models for CFD and FEA Simulation",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Surrogate Models for CFD and FEA Simulation",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A05",
+  "name": "Digital Twin for Manufacturing and Production Lines",
+  "branches": [
+   "Mechanical",
+   "Computer"
+  ],
+  "description": "A live virtual copy of a machine or factory line fed by sensor data, used to simulate, forecast and optimise throughput.",
+  "what_it_does": "Mirrors real equipment state, predicts bottlenecks and tests scheduling changes virtually before applying them on the floor.",
+  "data_used": "IoT sensor streams, machine states, production schedules, cycle times",
+  "technique": "Time-series forecasting, reinforcement learning for scheduling, simulation",
+  "example_use": "Illustrative: a twin of a packaging line to test shift schedules",
+  "difficulty": "Advanced",
+  "concepts": [
+   "digital twin",
+   "IoT sensors",
+   "production scheduling",
+   "throughput",
+   "simulation"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Digital Twin for Manufacturing and Production Lines",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Time-series forecasting model for Digital Twin for Manufacturing and Production Lines",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Digital Twin for Manufacturing and Production Lines",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A06",
+  "name": "Reinforcement Learning for Robot Manipulation and Grasping",
+  "branches": [
+   "Mechanical",
+   "Electronics"
+  ],
+  "description": "Robot arms learn to pick, place and assemble objects from camera input and trial feedback rather than hand-coded motions.",
+  "what_it_does": "Plans grasps and motions for varied objects in bin picking and assembly tasks, adapting to new parts.",
+  "data_used": "Camera images, depth maps, joint states, simulated trials",
+  "technique": "Reinforcement learning, deep CNN grasp prediction, imitation learning",
+  "example_use": "Illustrative: warehouse bin picking of mixed items",
+  "difficulty": "Advanced",
+  "concepts": [
+   "robot kinematics",
+   "grasping",
+   "reinforcement learning",
+   "computer vision",
+   "assembly"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Reinforcement Learning for Robot Manipulation and Grasping",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Reinforcement learning model for Reinforcement Learning for Robot Manipulation and Grasping",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Reinforcement Learning for Robot Manipulation and Grasping",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A07",
+  "name": "Structural Health Monitoring with Sensor AI",
+  "branches": [
+   "Civil",
+   "Mechanical"
+  ],
+  "description": "Strain gauges, accelerometers and tilt sensors on bridges, buildings and dams are analysed to detect damage and abnormal behaviour.",
+  "what_it_does": "Tracks how a structure's natural frequencies and strains change over time and raises alerts for possible damage.",
+  "data_used": "Vibration and strain time series, modal frequencies, environmental data",
+  "technique": "Anomaly detection, autoencoders, modal analysis with ML classification",
+  "example_use": "Illustrative: monitoring a highway bridge for fatigue changes",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "structural health",
+   "natural frequency",
+   "strain",
+   "modal analysis",
+   "damage detection"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Structural Health Monitoring with Sensor AI",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Anomaly detection model for Structural Health Monitoring with Sensor AI",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Structural Health Monitoring with Sensor AI",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A08",
+  "name": "Drone-Based Crack and Damage Detection on Concrete",
+  "branches": [
+   "Civil"
+  ],
+  "description": "Drones capture images of bridges, roads and buildings, and a vision model finds cracks, spalling and corrosion.",
+  "what_it_does": "Segments cracks in images, measures their length and width, and prioritises repairs without scaffolding or road closure.",
+  "data_used": "Concrete crack image datasets, drone imagery, annotated masks",
+  "technique": "CNN segmentation (U-Net), object detection, transfer learning",
+  "example_use": "Illustrative: inspection of a flyover surface from drone images",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "concrete cracks",
+   "image segmentation",
+   "drone inspection",
+   "corrosion",
+   "bridge maintenance"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Drone-Based Crack and Damage Detection on Concrete",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline CNN segmentation (U-Net) model for Drone-Based Crack and Damage Detection on Concrete",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Drone-Based Crack and Damage Detection on Concrete",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A09",
+  "name": "Construction Schedule Delay and Cost Overrun Prediction",
+  "branches": [
+   "Civil"
+  ],
+  "description": "Models trained on past project records predict which projects will run late or over budget, and why.",
+  "what_it_does": "Scores project risk from features like scope, weather, contractor history and material price changes, and suggests mitigation.",
+  "data_used": "Historical project schedules, cost records, weather and procurement logs",
+  "technique": "Gradient boosting, regression, classification, explainable ML",
+  "example_use": "Illustrative: early warning on a building project",
+  "difficulty": "Beginner",
+  "concepts": [
+   "project scheduling",
+   "cost estimation",
+   "risk",
+   "construction management",
+   "regression"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Construction Schedule Delay and Cost Overrun Prediction",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Gradient boosting model for Construction Schedule Delay and Cost Overrun Prediction",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Construction Schedule Delay and Cost Overrun Prediction",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A10",
+  "name": "Traffic Flow Forecasting and Adaptive Signal Control",
+  "branches": [
+   "Civil",
+   "Computer"
+  ],
+  "description": "Predicts vehicle volumes and congestion from loop sensors and cameras, and adjusts signal timing to reduce delays.",
+  "what_it_does": "Forecasts short-term traffic on road networks and learns signal plans that minimise waiting time.",
+  "data_used": "Traffic counts, GPS speed data, camera vehicle counts, signal logs",
+  "technique": "LSTM, graph neural networks, reinforcement learning",
+  "example_use": "Illustrative: adaptive signals along a city corridor",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "traffic flow",
+   "signal timing",
+   "congestion",
+   "transportation",
+   "time series"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Traffic Flow Forecasting and Adaptive Signal Control",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline LSTM model for Traffic Flow Forecasting and Adaptive Signal Control",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Traffic Flow Forecasting and Adaptive Signal Control",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A11",
+  "name": "Flood and River Water-Level Forecasting",
+  "branches": [
+   "Civil"
+  ],
+  "description": "Rainfall, river gauge and catchment data are used to predict river levels and flood risk hours or days ahead.",
+  "what_it_does": "Gives early flood warnings and supports reservoir and drainage operation decisions in hydrology and water resources.",
+  "data_used": "Rainfall records, river gauge levels, soil moisture, catchment maps",
+  "technique": "LSTM time-series forecasting, random forest regression",
+  "example_use": "Illustrative: river stage forecast for a flood-prone town",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "hydrology",
+   "rainfall runoff",
+   "flood forecasting",
+   "river gauge",
+   "water resources"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Flood and River Water-Level Forecasting",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline LSTM time-series forecasting model for Flood and River Water-Level Forecasting",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Flood and River Water-Level Forecasting",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A12",
+  "name": "Soil and Geotechnical Property Prediction",
+  "branches": [
+   "Civil"
+  ],
+  "description": "ML estimates soil bearing capacity, settlement or liquefaction risk from borehole, SPT and CPT test data.",
+  "what_it_does": "Predicts foundation-relevant soil properties from limited tests and flags risky sites, supporting foundation design.",
+  "data_used": "SPT and CPT records, borehole logs, soil classification data",
+  "technique": "Regression, support vector machines, neural networks",
+  "example_use": "Illustrative: predicting bearing capacity from borehole data",
+  "difficulty": "Beginner",
+  "concepts": [
+   "soil mechanics",
+   "bearing capacity",
+   "foundations",
+   "SPT CPT tests",
+   "liquefaction"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Soil and Geotechnical Property Prediction",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Regression model for Soil and Geotechnical Property Prediction",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Soil and Geotechnical Property Prediction",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A13",
+  "name": "Electrical Load and Demand Forecasting",
+  "branches": [
+   "Electrical"
+  ],
+  "description": "Utilities predict hourly and daily electricity demand from past consumption, weather and calendar effects.",
+  "what_it_does": "Produces forecasts used to plan generation, purchase power and balance the grid.",
+  "data_used": "Smart meter consumption, temperature, holiday calendars, tariff data",
+  "technique": "Time-series models, LSTM, gradient boosting",
+  "example_use": "Illustrative: day-ahead demand forecast for a distribution utility",
+  "difficulty": "Beginner",
+  "concepts": [
+   "load forecasting",
+   "time series",
+   "smart meter",
+   "grid balancing",
+   "demand"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Electrical Load and Demand Forecasting",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Time-series models model for Electrical Load and Demand Forecasting",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Electrical Load and Demand Forecasting",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A14",
+  "name": "Power Transformer Fault Diagnosis from Dissolved Gas Analysis",
+  "branches": [
+   "Electrical"
+  ],
+  "description": "Gas concentrations in transformer oil are classified into fault types such as overheating, arcing and partial discharge.",
+  "what_it_does": "Diagnoses the type and severity of incipient transformer faults from oil test data to avoid failures.",
+  "data_used": "Dissolved gas analysis readings (H2, CH4, C2H2, C2H4, C2H6), fault labels",
+  "technique": "Classification (SVM, random forest, neural networks)",
+  "example_use": "Illustrative: condition assessment of substation transformers",
+  "difficulty": "Beginner",
+  "concepts": [
+   "transformer",
+   "dissolved gas",
+   "insulation faults",
+   "condition assessment",
+   "classification"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Power Transformer Fault Diagnosis from Dissolved Gas Analysis",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Classification (SVM model for Power Transformer Fault Diagnosis from Dissolved Gas Analysis",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Power Transformer Fault Diagnosis from Dissolved Gas Analysis",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A15",
+  "name": "Smart Grid Fault Detection, Classification and Localisation",
+  "branches": [
+   "Electrical"
+  ],
+  "description": "Voltage and current waveforms from the power system are analysed to detect short circuits, identify fault type and locate them on a line.",
+  "what_it_does": "Recognises faults such as line-to-ground or line-to-line within cycles and estimates fault distance for faster restoration.",
+  "data_used": "Simulated and recorded fault waveforms, phasor measurement unit data",
+  "technique": "Wavelet features with CNN or SVM classifiers",
+  "example_use": "Illustrative: fault location on a transmission line",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "short circuit",
+   "fault detection",
+   "power system protection",
+   "wavelet transform",
+   "transmission lines"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Smart Grid Fault Detection, Classification and Localisation",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Wavelet features with CNN or SVM classifiers model for Smart Grid Fault Detection, Classification and Localisation",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Smart Grid Fault Detection, Classification and Localisation",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A16",
+  "name": "Solar and Wind Power Generation Forecasting",
+  "branches": [
+   "Electrical"
+  ],
+  "description": "Predicts output of solar farms and wind turbines from weather forecasts, sky images and turbine data.",
+  "what_it_does": "Lets grid operators schedule storage and backup by predicting renewable generation.",
+  "data_used": "Irradiance, wind speed, weather forecasts, plant output history, sky images",
+  "technique": "Gradient boosting, LSTM, CNN on sky images",
+  "example_use": "Illustrative: day-ahead solar farm output prediction",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "solar power",
+   "wind power",
+   "renewable energy",
+   "weather forecast",
+   "grid scheduling"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Solar and Wind Power Generation Forecasting",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Gradient boosting model for Solar and Wind Power Generation Forecasting",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Solar and Wind Power Generation Forecasting",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A17",
+  "name": "Battery State-of-Health and Remaining Life Estimation",
+  "branches": [
+   "Electrical",
+   "Electronics"
+  ],
+  "description": "Charge and discharge cycles, voltage, current and temperature are used to estimate battery capacity fade and remaining life.",
+  "what_it_does": "Estimates state of charge and state of health in EV and storage batteries so battery management systems can protect them.",
+  "data_used": "Battery cycling datasets (voltage, current, temperature, capacity)",
+  "technique": "Regression, LSTM, Kalman filter combined with ML",
+  "example_use": "Illustrative: EV battery pack health estimation",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "battery",
+   "state of charge",
+   "state of health",
+   "electric vehicles",
+   "capacity fade"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Battery State-of-Health and Remaining Life Estimation",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Regression model for Battery State-of-Health and Remaining Life Estimation",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Battery State-of-Health and Remaining Life Estimation",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A18",
+  "name": "Energy Theft and Non-Technical Loss Detection",
+  "branches": [
+   "Electrical"
+  ],
+  "description": "Smart meter consumption patterns are screened to find customers whose usage looks like meter tampering or illegal connections.",
+  "what_it_does": "Flags suspicious consumers so utilities inspect only a small high-probability list.",
+  "data_used": "Smart meter time series, customer category, feeder balance data",
+  "technique": "Anomaly detection, clustering, classification on imbalanced data",
+  "example_use": "Illustrative: loss reduction on a distribution feeder",
+  "difficulty": "Beginner",
+  "concepts": [
+   "smart meter",
+   "energy theft",
+   "anomaly detection",
+   "distribution losses",
+   "clustering"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Energy Theft and Non-Technical Loss Detection",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Anomaly detection model for Energy Theft and Non-Technical Loss Detection",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Energy Theft and Non-Technical Loss Detection",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A19",
+  "name": "Edge AI and TinyML on Microcontrollers",
+  "branches": [
+   "Electronics",
+   "Computer"
+  ],
+  "description": "Small neural networks run directly on low-power microcontrollers for keyword spotting, gesture recognition and sensor classification.",
+  "what_it_does": "Performs inference on-device with milliwatt power and no cloud connection, using quantised compact models.",
+  "data_used": "Sensor streams, audio clips, accelerometer data",
+  "technique": "Model quantisation, TensorFlow Lite Micro, compact CNNs",
+  "example_use": "Illustrative: wake-word detection on an ARM Cortex-M board",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "microcontrollers",
+   "embedded systems",
+   "quantisation",
+   "low power",
+   "on-device inference"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Edge AI and TinyML on Microcontrollers",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Model quantisation model for Edge AI and TinyML on Microcontrollers",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Edge AI and TinyML on Microcontrollers",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A20",
+  "name": "Semiconductor Wafer and PCB Defect Inspection",
+  "branches": [
+   "Electronics"
+  ],
+  "description": "Vision models inspect wafer maps and printed circuit boards for solder defects, missing components and wafer failure patterns.",
+  "what_it_does": "Classifies wafer-map defect patterns and detects PCB assembly faults for yield improvement.",
+  "data_used": "Wafer map datasets (e.g. WM-811K style), PCB inspection images",
+  "technique": "CNN classification, object detection, autoencoders",
+  "example_use": "Illustrative: automated optical inspection of PCBs",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "wafer maps",
+   "PCB inspection",
+   "semiconductor yield",
+   "defect classification",
+   "image processing"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Semiconductor Wafer and PCB Defect Inspection",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline CNN classification model for Semiconductor Wafer and PCB Defect Inspection",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Semiconductor Wafer and PCB Defect Inspection",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A21",
+  "name": "Machine Learning for Wireless Communication: Modulation, Channel and Spectrum",
+  "branches": [
+   "Electronics"
+  ],
+  "description": "Neural networks recognise modulation types, estimate channels and sense free spectrum from raw radio signals.",
+  "what_it_does": "Classifies the modulation of received IQ signals and detects spectrum occupancy for cognitive radio and 5G receivers.",
+  "data_used": "IQ samples (RadioML style), channel measurements, SNR sweeps",
+  "technique": "CNN and LSTM on IQ data, deep learning detectors",
+  "example_use": "Illustrative: automatic modulation classification",
+  "difficulty": "Advanced",
+  "concepts": [
+   "modulation",
+   "wireless channel",
+   "spectrum sensing",
+   "IQ signals",
+   "digital communication"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Machine Learning for Wireless Communication: Modulation, Channel and Spectrum",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline CNN and LSTM on IQ data model for Machine Learning for Wireless Communication: Modulation, Channel and Spectrum",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Machine Learning for Wireless Communication: Modulation, Channel and Spectrum",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A22",
+  "name": "ECG and Biomedical Signal Classification",
+  "branches": [
+   "Electronics"
+  ],
+  "description": "ECG, EEG and other biosignals are filtered and classified to detect arrhythmia and abnormal events in wearables.",
+  "what_it_does": "Detects heartbeat abnormalities from ECG, supporting low-cost screening and monitoring devices.",
+  "data_used": "ECG recordings (MIT-BIH style), EEG signals, wearable sensor data",
+  "technique": "Signal filtering, 1D CNN, feature-based classifiers",
+  "example_use": "Illustrative: arrhythmia alert on a wearable patch",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "ECG",
+   "biomedical signals",
+   "signal filtering",
+   "arrhythmia",
+   "wearables"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: ECG and Biomedical Signal Classification",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Signal filtering model for ECG and Biomedical Signal Classification",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: ECG and Biomedical Signal Classification",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A23",
+  "name": "Radar Target Detection and Classification",
+  "branches": [
+   "Electronics"
+  ],
+  "description": "Radar returns and micro-Doppler signatures are classified to tell vehicles, people, drones and birds apart.",
+  "what_it_does": "Improves detection and classification of targets from radar spectrograms in automotive and surveillance radar.",
+  "data_used": "Radar spectrograms, range-Doppler maps",
+  "technique": "CNN on spectrograms, CFAR detection with ML",
+  "example_use": "Illustrative: drone versus bird discrimination",
+  "difficulty": "Advanced",
+  "concepts": [
+   "radar",
+   "micro-Doppler",
+   "target classification",
+   "spectrogram",
+   "signal processing"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Radar Target Detection and Classification",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline CNN on spectrograms model for Radar Target Detection and Classification",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Radar Target Detection and Classification",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A24",
+  "name": "Chemical Process Fault and Anomaly Detection",
+  "branches": [
+   "Chemical"
+  ],
+  "description": "Multivariate process data from reactors and distillation columns is monitored to catch abnormal operation early.",
+  "what_it_does": "Detects and identifies process faults such as valve sticking or feed disturbance in plant data.",
+  "data_used": "Process variable time series (Tennessee Eastman style benchmark)",
+  "technique": "PCA, autoencoders, classification of fault types",
+  "example_use": "Illustrative: early fault alert in a continuous plant",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "process monitoring",
+   "fault detection",
+   "multivariate data",
+   "reactors",
+   "distillation columns"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Chemical Process Fault and Anomaly Detection",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline PCA model for Chemical Process Fault and Anomaly Detection",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Chemical Process Fault and Anomaly Detection",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A25",
+  "name": "Soft Sensors for Product Quality Prediction",
+  "branches": [
+   "Chemical"
+  ],
+  "description": "Hard-to-measure quality variables such as composition or purity are predicted from easy measurements like temperature and flow.",
+  "what_it_does": "Provides real-time estimates of lab-measured quality, reducing delay in process control.",
+  "data_used": "Process temperatures, pressures, flows, lab quality measurements",
+  "technique": "Partial least squares, regression, neural networks",
+  "example_use": "Illustrative: distillate purity estimated from column temperatures",
+  "difficulty": "Beginner",
+  "concepts": [
+   "soft sensor",
+   "product quality",
+   "process control",
+   "regression",
+   "instrumentation"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Soft Sensors for Product Quality Prediction",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Partial least squares model for Soft Sensors for Product Quality Prediction",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Soft Sensors for Product Quality Prediction",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A26",
+  "name": "Reaction and Process Optimisation with Bayesian Optimisation",
+  "branches": [
+   "Chemical"
+  ],
+  "description": "An algorithm chooses the next experiment conditions to maximise yield or minimise cost with few trials.",
+  "what_it_does": "Finds good temperature, pressure, concentration and catalyst settings with far fewer experiments than grid search.",
+  "data_used": "Experiment conditions and measured yields",
+  "technique": "Bayesian optimisation, Gaussian process surrogate models",
+  "example_use": "Illustrative: tuning a batch reaction for yield",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "reaction optimisation",
+   "experiment design",
+   "Bayesian optimisation",
+   "yield",
+   "process optimisation"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Reaction and Process Optimisation with Bayesian Optimisation",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Bayesian optimisation model for Reaction and Process Optimisation with Bayesian Optimisation",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Reaction and Process Optimisation with Bayesian Optimisation",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A27",
+  "name": "Molecular Property Prediction and Materials Discovery",
+  "branches": [
+   "Chemical"
+  ],
+  "description": "Models predict properties such as solubility, toxicity or catalytic activity from molecular structure to screen candidates quickly.",
+  "what_it_does": "Screens large libraries of molecules or materials computationally before expensive lab work.",
+  "data_used": "Molecular structures (SMILES), property datasets (e.g. QM9, ESOL style)",
+  "technique": "Graph neural networks, fingerprint-based regression",
+  "example_use": "Illustrative: solvent screening from molecular structure",
+  "difficulty": "Advanced",
+  "concepts": [
+   "molecular properties",
+   "materials screening",
+   "molecular graphs",
+   "computational chemistry",
+   "solubility"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Molecular Property Prediction and Materials Discovery",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Graph neural networks model for Molecular Property Prediction and Materials Discovery",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Molecular Property Prediction and Materials Discovery",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A28",
+  "name": "Learned-Model Predictive Control for Industrial Processes",
+  "branches": [
+   "Chemical",
+   "Electrical",
+   "Mechanical"
+  ],
+  "description": "A learned dynamic model of a process is used inside a controller that plans control moves ahead under constraints.",
+  "what_it_does": "Controls multivariable processes such as reactors, drives or HVAC by optimising predicted future behaviour.",
+  "data_used": "Input and output time series, step-test data",
+  "technique": "System identification with neural networks, MPC, reinforcement learning",
+  "example_use": "Illustrative: temperature control of a reactor with constraints",
+  "difficulty": "Advanced",
+  "concepts": [
+   "model predictive control",
+   "system identification",
+   "control systems",
+   "constraints",
+   "multivariable process"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Learned-Model Predictive Control for Industrial Processes",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline System identification with neural networks model for Learned-Model Predictive Control for Industrial Processes",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Learned-Model Predictive Control for Industrial Processes",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A29",
+  "name": "AI Code Assistants and Automated Test Generation",
+  "branches": [
+   "Computer"
+  ],
+  "description": "Language models suggest code, explain errors and generate unit tests from source and documentation.",
+  "what_it_does": "Speeds up development by completing code, detecting bugs and writing tests for existing functions.",
+  "data_used": "Source code repositories, documentation, test suites",
+  "technique": "Large language models, code embeddings",
+  "example_use": "Illustrative: generating unit tests for a Python module",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "code generation",
+   "unit testing",
+   "software engineering",
+   "language models",
+   "bug detection"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: AI Code Assistants and Automated Test Generation",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Large language models model for AI Code Assistants and Automated Test Generation",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: AI Code Assistants and Automated Test Generation",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A30",
+  "name": "Network Intrusion and Anomaly Detection",
+  "branches": [
+   "Computer",
+   "Electronics"
+  ],
+  "description": "Network traffic and logs are analysed to detect attacks, malware communication and unusual behaviour.",
+  "what_it_does": "Classifies flows as normal or malicious and flags novel anomalies for security teams.",
+  "data_used": "Network flow records (NSL-KDD, CIC-IDS style), system logs",
+  "technique": "Random forest, autoencoders, clustering",
+  "example_use": "Illustrative: detecting port scans and DDoS flows",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "network security",
+   "intrusion detection",
+   "traffic flows",
+   "anomaly detection",
+   "malware"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Network Intrusion and Anomaly Detection",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Random forest model for Network Intrusion and Anomaly Detection",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Network Intrusion and Anomaly Detection",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A31",
+  "name": "Recommender Systems",
+  "branches": [
+   "Computer"
+  ],
+  "description": "Systems suggest items, content or courses to users by learning from behaviour and item similarity.",
+  "what_it_does": "Ranks items per user using collaborative filtering and content embeddings.",
+  "data_used": "User-item interactions, item metadata, ratings",
+  "technique": "Matrix factorisation, embeddings, nearest neighbour search",
+  "example_use": "Illustrative: movie or course recommendation",
+  "difficulty": "Beginner",
+  "concepts": [
+   "recommendation",
+   "collaborative filtering",
+   "embeddings",
+   "user behaviour",
+   "ranking"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Recommender Systems",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Matrix factorisation model for Recommender Systems",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Recommender Systems",
+    "days": 14
+   }
+  ]
+ },
+ {
+  "id": "A32",
+  "name": "Document Intelligence and Retrieval-Augmented Question Answering",
+  "branches": [
+   "Computer"
+  ],
+  "description": "Systems read large collections of documents, retrieve relevant passages and answer questions with citations.",
+  "what_it_does": "Lets users query manuals, contracts and reports in natural language with grounded answers.",
+  "data_used": "PDF and text documents, embeddings, question sets",
+  "technique": "Text embeddings, vector search, large language models",
+  "example_use": "Illustrative: question answering over equipment manuals",
+  "difficulty": "Intermediate",
+  "concepts": [
+   "retrieval",
+   "text embeddings",
+   "question answering",
+   "information retrieval",
+   "document search"
+  ],
+  "project_seeds": [
+   {
+    "level": "Beginner",
+    "title": "Explore a public dataset for: Document Intelligence and Retrieval-Augmented Question Answering",
+    "days": 3
+   },
+   {
+    "level": "Intermediate",
+    "title": "Baseline Text embeddings model for Document Intelligence and Retrieval-Augmented Question Answering",
+    "days": 7
+   },
+   {
+    "level": "Advanced",
+    "title": "End-to-end prototype with evaluation and demo: Document Intelligence and Retrieval-Augmented Question Answering",
+    "days": 14
+   }
+  ]
+ }
+]

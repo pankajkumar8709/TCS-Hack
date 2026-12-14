@@ -1,0 +1,8 @@
+{
+"Mechanical": ["Vibration Analysis and Mechanical Vibrations","Machine Design: Bearings and Gears","Heat Transfer","Computational Fluid Dynamics","Finite Element Analysis","Manufacturing Processes and Welding","Robotics and Mechatronics","Engineering Drawing","Thermodynamics","Industrial Engineering and Production Planning"],
+"Civil": ["Structural Analysis","Concrete Technology and Reinforced Concrete Design","Transportation Engineering","Hydrology and Water Resources","Geotechnical Engineering and Foundations","Construction Management and Project Planning","Surveying and Remote Sensing","Environmental Engineering and Water Quality"],
+"Electrical": ["Power Systems Analysis","Transmission Line Faults and Protection","Electrical Machines and Transformers","Renewable Energy Systems","Power System Operation and Load Forecasting","Control Systems","Electric Vehicles and Battery Management","Smart Metering and Distribution"],
+"Electronics": ["Digital Signal Processing","Wireless Communication","Embedded Systems and Microcontrollers","VLSI Design and Semiconductor Fabrication","Biomedical Instrumentation","Radar and Antenna Systems","Analog Circuits","Image Processing"],
+"Chemical": ["Process Control and Instrumentation","Chemical Reaction Engineering","Distillation and Mass Transfer","Process Safety and Hazard Analysis","Fluid Mechanics for Chemical Engineers","Computational Chemistry and Materials","Heat Exchanger Design","Process Optimisation"],
+"Computer": ["Machine Learning Fundamentals","Computer Networks and Security","Databases and Information Retrieval","Software Engineering and Testing","Operating Systems","Data Structures and Algorithms","Internet of Things","Natural Language Processing"]
+}
