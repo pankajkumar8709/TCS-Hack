@@ -2,6 +2,51 @@
 
 Pick an engineering branch and a syllabus topic. The app finds the closest industry AI applications by embedding similarity, explains the link, suggests small projects, and says so when nothing matches.
 
+![Landing page](docs/screenshots/01-landing-hero.jpg)
+
+## Screenshots
+
+All screenshots come from the running prototype (local Ollama, demo admin account) at 1440x900, plus two phone views at 390px.
+
+### Landing page (signed-out visitors)
+| How it works and live counts | Features |
+|---|---|
+| ![How it works](docs/screenshots/02-landing-how.jpg) | ![Features](docs/screenshots/03-landing-features.jpg) |
+| **Trust: honest by design** | **Sign in / create account** |
+| ![Trust](docs/screenshots/04-landing-trust.jpg) | ![Sign in](docs/screenshots/05-sign-in.jpg) |
+
+### Mapper: topic to AI applications
+Pick a branch and a topic, then press Map it. Each match shows why it links to the topic, the evidence sentence, the techniques and data used, a grounding check, and project ideas with a roadmap.
+| Search | Result card |
+|---|---|
+| ![Mapper search](docs/screenshots/06-mapper-search.jpg) | ![Mapper result](docs/screenshots/07-mapper-result.jpg) |
+
+### Syllabus X-Ray and Bridge Map
+Paste a whole syllabus (or load a sample) to see how much AI each topic touches; the screenshot shows a 12-topic Mechanical sample being scanned. The Bridge Map is a 3D graph of branches, topics and applications; ringed planets are applications that bridge three or more branches.
+| Syllabus X-Ray | Bridge Map |
+|---|---|
+| ![Syllabus X-Ray](docs/screenshots/08-syllabus-xray.jpg) | ![Bridge Map](docs/screenshots/09-bridge-map.jpg) |
+
+### Compare and Ask the Mapper
+Compare checks whether two topics from different branches use the same AI ideas. The chat assistant answers only from dataset records and cites them as [A01]-style chips.
+| Cross-branch Compare | Ask the Mapper (chat) |
+|---|---|
+| ![Compare](docs/screenshots/10-compare.jpg) | ![Chat](docs/screenshots/15-chat.jpg) |
+
+### Contribute, Gaps, Eval Lab and Admin
+Signed-in users can add applications (with an AI draft from pasted text) and close gaps that searches exposed. The Eval Lab shows retrieval quality against the no-match threshold. Admins manage users and roles, review the role-permission matrix (shown) and read the audit trail.
+| Contribute | Gaps |
+|---|---|
+| ![Contribute](docs/screenshots/11-contribute.jpg) | ![Gaps](docs/screenshots/12-gaps.jpg) |
+| **Eval Lab** | **Admin console** |
+| ![Eval Lab](docs/screenshots/13-eval-lab.jpg) | ![Admin](docs/screenshots/14-admin.jpg) |
+
+### On a phone
+<p>
+  <img src="docs/screenshots/17-mobile-landing.jpg" alt="Landing page on a phone" width="260">
+  <img src="docs/screenshots/16-mobile-mapper.jpg" alt="Mapper on a phone" width="260">
+</p>
+
 ## Run
 1. Install and start Ollama; `ollama pull llama3.2:1b` and `ollama pull nomic-embed-text`.
 2. `pip install -r requirements.txt`

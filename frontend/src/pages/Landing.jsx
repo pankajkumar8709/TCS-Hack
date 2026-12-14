@@ -32,7 +32,9 @@ export default function Landing() {
     const ac = new AbortController()
     fetch('/api/meta', { signal: ac.signal }).then(r => (r.ok ? r.json() : Promise.reject())).then(m => {
       const n = v => (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : Number(v))
-      setMeta(o => ({ apps: n(m.apps) > 0 ? n(m.apps) : o.apps, topics: n(m.topics) > 0 ? n(m.topics) : o.topics, branches: n(m.branches) > 0 ? n(m.branches) : o.branches }))
+      // topics arrive grouped by branch ({ Mechanical: [...], ... }), so count every topic, not the groups
+      const topics = m.topics && !Array.isArray(m.topics) && typeof m.topics === 'object' ? Object.values(m.topics).reduce((s, v) => s + (Array.isArray(v) ? v.length : 0), 0) : n(m.topics)
+      setMeta(o => ({ apps: n(m.apps) > 0 ? n(m.apps) : o.apps, topics: topics > 0 ? topics : o.topics, branches: n(m.branches) > 0 ? n(m.branches) : o.branches }))
     }).catch(() => {})
     return () => ac.abort()
   }, [])
