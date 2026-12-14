@@ -15,11 +15,14 @@ from pathlib import Path
 
 import httpx
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+from backend import auth as _auth
+from backend.auth import audit, get_optional_user, has_perm, require_admin, require_permission, require_user  # noqa: F401 (old helpers stay exported)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -163,11 +166,77 @@ class Store:
         self.apps = json.loads((DATA / "applications.json").read_text(encoding="utf-8"))
         if (DATA / "added.json").exists():
             self.apps += json.loads((DATA / "added.json").read_text(encoding="utf-8"))
+            self._migrate_owners()
         self.topics = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
         self.M = None
         self.sent = []       # (app_index, text)
         self.S = None
         self.graph_cache = None
+
+    def _migrate_owners(self):
+        """User-added records that predate ownership become admin-owned."""
+        todo = [a for a in self.apps if a.get("user_added") and not a.get("added_by_id")]
+        if not todo:
+            return
+        adm = next((u for u in _auth._load() if u.get("role") == "admin"), None)
+        if not adm:
+            return
+        for a in todo:
+            a["added_by_id"] = adm["id"]
+            a.setdefault("added_by", adm["name"])
+        added = [x for x in self.apps if x.get("user_added")]
+        try:
+            (DATA / "added.json").write_text(json.dumps(added, indent=1), encoding="utf-8")
+        except Exception:
+            pass
+
+    def _persist(self):
+        added = [x for x in self.apps if x.get("user_added")]
+        (DATA / "added.json").write_text(json.dumps(added, indent=1), encoding="utf-8")
+
+    def index_of(self, rid):
+        return next((i for i, x in enumerate(self.apps) if x["id"] == rid), None)
+
+    def next_user_id(self):
+        n = [int(m.group(1)) for x in self.apps if (m := re.fullmatch(r"U(\d+)", x["id"]))]
+        return f"U{(max(n) if n else 0) + 1:02d}"
+
+    async def update(self, rid, fields):
+        with self.lock:
+            i = self.index_of(rid)
+            new = {**self.apps[i], **fields}
+        v = await emb.embed([doc_text(new)])
+        ss = sentences(new)
+        sv = await emb.embed(["search_document: " + s for s in ss]) if ss else np.zeros((0, self.M.shape[1]))
+        with self.lock:
+            i = self.index_of(rid)
+            if i is None:
+                return False
+            self.apps[i] = new
+            self.M = self.M.copy()
+            self.M[i] = v[0]
+            keep = [j for j, (ai, _) in enumerate(self.sent) if ai != i]
+            self.sent = [self.sent[j] for j in keep] + [(i, s) for s in ss]
+            S = self.S[keep] if len(keep) else self.S[:0]
+            self.S = np.vstack([S, sv]) if len(sv) else S
+            self.graph_cache = None
+            self._persist()
+        emb.save()
+        return True
+
+    def remove(self, rid):
+        with self.lock:
+            i = self.index_of(rid)
+            if i is None:
+                return False
+            del self.apps[i]
+            self.M = np.delete(self.M, i, axis=0)
+            keep = [j for j, (ai, _) in enumerate(self.sent) if ai != i]
+            self.sent = [(ai - 1 if ai > i else ai, s) for ai, s in (self.sent[j] for j in keep)]
+            self.S = self.S[keep] if keep else self.S[:0]
+            self.graph_cache = None
+            self._persist()
+        return True
 
     async def build(self):
         self.M = await emb.embed([doc_text(a) for a in self.apps])
@@ -186,8 +255,7 @@ class Store:
             self.sent += [(i, s) for s in ss]
             self.S = np.vstack([self.S, sv]) if len(sv) else self.S
             self.graph_cache = None
-            added = [x for x in self.apps if x.get("user_added")]
-            (DATA / "added.json").write_text(json.dumps(added, indent=1), encoding="utf-8")
+            self._persist()
         emb.save()
         return i
 
@@ -515,16 +583,17 @@ class NewApp(BaseModel):
 
 
 @app.post("/api/applications")
-async def add_application(n: NewApp):
+async def add_application(n: NewApp, request: Request, user=Depends(require_permission("applications:create"))):
     if not n.name.strip() or not n.description.strip() or not n.what_it_does.strip():
         raise HTTPException(400, "name, description and what_it_does are required")
     br = [b for b in n.branches if b in BRANCHES]
     if not br:
         raise HTTPException(400, "Choose at least one valid branch")
-    a = {"id": f"U{len([x for x in store.apps if x.get('user_added')]) + 1:02d}", "name": n.name.strip(), "branches": br,
+    a = {"id": store.next_user_id(), "name": n.name.strip(), "branches": br,
          "description": n.description.strip(), "what_it_does": n.what_it_does.strip(), "data_used": n.data_used.strip(),
          "technique": n.technique.strip(), "example_use": n.example_use.strip() or "Illustrative: user-added entry",
-         "difficulty": n.difficulty if n.difficulty in LEVELS else "Intermediate", "user_added": True}
+         "difficulty": n.difficulty if n.difficulty in LEVELS else "Intermediate", "user_added": True,
+         "added_by": user["name"], "added_by_id": user["id"]}
     if not n.force:
         v = (await emb.embed([doc_text(a)]))[0]
         sims = store.M @ v
@@ -534,6 +603,7 @@ async def add_application(n: NewApp):
             return {"added": False, "duplicate_of": {"id": store.apps[j]["id"], "name": store.apps[j]["name"], "similarity": round(float(sims[j]), 3)},
                     "message": "A near-identical application already exists. Resubmit with force to add anyway."}
     await store.add(a)
+    audit(request, user, "application_create", a["id"], a["name"])
     resolved = await recheck_gaps()
     return {"added": True, "id": a["id"], "total": len(store.apps), "resolved_gaps": resolved}
 
@@ -550,7 +620,7 @@ DRAFT_SCHEMA = {"type": "object", "properties": {
 
 
 @app.post("/api/applications/draft")
-async def draft(d: DraftReq):
+async def draft(d: DraftReq, user=Depends(require_permission("drafts:create"))):
     if len(d.text.strip()) < 30:
         raise HTTPException(400, "Paste a few sentences describing the application")
     sys_p = ("Convert the user's text into a structured record. Use ONLY information in the text. If the text does not state "
@@ -571,7 +641,7 @@ class GapReq(BaseModel):
 
 
 @app.post("/api/gaps/draft")
-async def gap_draft(g: GapReq):
+async def gap_draft(g: GapReq, user=Depends(require_permission("drafts:create"))):
     if g.branch not in BRANCHES or not g.topic.strip():
         raise HTTPException(400, "Provide a valid branch and a topic")
     sys_p = ("You help fill gaps in a catalogue of real-world AI applications for engineering students. Describe ONE widely "
@@ -730,16 +800,88 @@ async def unanswered():
 
 
 @app.delete("/api/unanswered")
-async def clear_unanswered():
+async def clear_unanswered(request: Request, user=Depends(require_permission("gaps:clear"))):
     if UNANS.exists():
         UNANS.unlink()
+    audit(request, user, "gaps_clear", "unanswered")
     return {"ok": True}
 
 
 @app.get("/api/applications")
 async def list_apps():
     return [{k: a[k] for k in ("id", "name", "branches", "difficulty", "description", "what_it_does")}
-            | {"user_added": a.get("user_added", False)} for a in store.apps]
+            | ({"user_added": a.get("user_added", False)} | ({k: a.get(k, "") for k in ("data_used", "technique", "example_use", "added_by", "added_by_id")} if a.get("user_added") else {}))
+            for a in store.apps]
+
+
+class EditApp(BaseModel):
+    name: str | None = None
+    branches: list[str] | None = None
+    description: str | None = None
+    what_it_does: str | None = None
+    data_used: str | None = None
+    technique: str | None = None
+    example_use: str | None = None
+    difficulty: str | None = None
+
+
+def _authorize_record(request, user, rid, kind):
+    """kind: 'update' | 'delete'. Returns the record or raises 401/403/404."""
+    if not user:
+        raise HTTPException(401, "Please sign in to do this")
+    rec = next((x for x in store.apps if x["id"] == rid), None)
+    if not rec:
+        raise HTTPException(404, "Application not found")
+    verb = "edit" if kind == "update" else "delete"
+    deny = None
+    if not rec.get("user_added"):
+        deny = "Built-in records are read-only"
+    elif has_perm(user, f"applications:{kind}_any"):
+        pass
+    elif not has_perm(user, f"applications:{kind}_own"):
+        deny = f"You do not have permission to {verb} applications"
+    elif rec.get("added_by_id") != user["id"]:
+        deny = f"You do not have permission to {verb} records added by someone else"
+    if deny:
+        audit(request, user, "permission_denied", f"{request.method} {request.url.path}", deny)
+        raise HTTPException(403, deny)
+    return rec
+
+
+@app.put("/api/applications/{rid}")
+async def update_application(rid: str, n: EditApp, request: Request, user=Depends(get_optional_user)):
+    rec = _authorize_record(request, user, rid, "update")
+    f = {}
+    for k in ("name", "description", "what_it_does", "data_used", "technique", "example_use"):
+        v = getattr(n, k)
+        if v is not None:
+            f[k] = v.strip()
+    for k in ("name", "description", "what_it_does"):
+        if k in f and not f[k]:
+            raise HTTPException(400, f"{k} cannot be empty")
+    if n.branches is not None:
+        br = [b for b in n.branches if b in BRANCHES]
+        if not br:
+            raise HTTPException(400, "Choose at least one valid branch")
+        f["branches"] = br
+    if n.difficulty is not None:
+        if n.difficulty not in LEVELS:
+            raise HTTPException(400, "difficulty must be Beginner, Intermediate or Advanced")
+        f["difficulty"] = n.difficulty
+    if not await store.update(rid, f):
+        raise HTTPException(404, "Application not found")
+    audit(request, user, "application_update", rid, ",".join(sorted(f)))
+    resolved = await recheck_gaps()
+    return {"ok": True, "id": rid, "resolved_gaps": resolved}
+
+
+@app.delete("/api/applications/{rid}")
+async def delete_application(rid: str, request: Request, user=Depends(get_optional_user)):
+    rec = _authorize_record(request, user, rid, "delete")
+    if not store.remove(rid):
+        raise HTTPException(404, "Application not found")
+    audit(request, user, "application_delete", rid, rec["name"])
+    return {"ok": True, "total": len(store.apps)}
 
 
 @app.get("/api/eval")
@@ -755,7 +897,7 @@ class ThreshReq(BaseModel):
 
 
 @app.post("/api/threshold")
-async def set_threshold(t: ThreshReq):
+async def set_threshold(t: ThreshReq, request: Request, user=Depends(require_permission("threshold:set"))):
     if not (0.0 <= t.no_match <= 1.0):
         raise HTTPException(400, "no_match must be between 0 and 1")
     th = THRESH[emb.backend]
@@ -764,11 +906,21 @@ async def set_threshold(t: ThreshReq):
     th["high"] = max(th["high"], th["medium"] + 0.01)
     if emb.backend == "ollama":
         CONFIG.write_text(json.dumps(th, indent=1))
+    audit(request, user, "threshold_change", emb.backend, f"no_match={th['no_match']}")
     return {"ok": True, "thresholds": th}
 
 
-# ----------------------------------------------------------- frontend (built)
-if (DIST / "assets").exists():
+# ------------------------------------------------- pluggable routers (auth, chat)
+import importlib
+for _name in ("auth", "chat"):
+    try:
+        app.include_router(importlib.import_module(f"backend.{_name}").router)
+    except ModuleNotFoundError as _e:
+        if _e.name != f"backend.{_name}":
+            raise
+
+
+# ----------------------------------------------------------- frontend (built)if (DIST / "assets").exists():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 
 
@@ -783,3 +935,4 @@ async def spa(path: str):
         if (DIST / "index.html").exists():
             return FileResponse(DIST / "index.html")
     raise HTTPException(404, "Frontend not built. Run `npm run build` in frontend/ or use the Vite dev server.")
+

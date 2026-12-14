@@ -10,6 +10,8 @@ def client(tmp_path_factory):
     main.UNANS = tmp / "unanswered.json"
     real_data = main.DATA
     with TestClient(main.app) as c:
+        tok = c.post("/api/auth/login", json={"email": "admin@demo.local", "password": "Demo@12345"}).json()["token"]
+        c.headers["Authorization"] = f"Bearer {tok}"
         main.DATA = tmp  # so live-added apps do not touch data/added.json
         yield c
         main.DATA = real_data

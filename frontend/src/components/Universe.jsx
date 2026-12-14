@@ -31,7 +31,9 @@ function Scene({ focus, newAppId, interactive, onNodeClick }) {
   const prevPos = useRef(new Map())
   const cb = useRef(onNodeClick); cb.current = onNodeClick
 
-  // fetch graph
+  // fetch graph (also when records are edited/deleted elsewhere)
+  const [bump, setBump] = useState(0)
+  useEffect(() => { const f = () => setBump((n) => n + 1); window.addEventListener('apps:changed', f); return () => window.removeEventListener('apps:changed', f) }, [])
   useEffect(() => {
     let dead = false
     api.graph().then((g) => {
@@ -42,7 +44,7 @@ function Scene({ focus, newAppId, interactive, onNodeClick }) {
       setData({ nodes, links })
     }).catch(() => {})
     return () => { dead = true }
-  }, [newAppId])
+  }, [newAppId, bump])
 
   // keep positions for incremental refresh
   const snapshot = () => data.nodes.forEach((n) => { if (n.x != null) prevPos.current.set(n.id, { x: n.x, y: n.y, z: n.z }) })
@@ -70,10 +72,7 @@ function Scene({ focus, newAppId, interactive, onNodeClick }) {
     computeDim()
     const s = st.current
     data.nodes.forEach((n) => { if (n.__threeObj) setDim(n.__threeObj, s.dim.get(n.id) ?? 1) })
-    fg.linkColor(fg.linkColor()); fg.linkWidth(fg.linkWidth())
-    fg.linkDirectionalParticles(fg.linkDirectionalParticles())
-    fg.linkDirectionalParticleWidth(fg.linkDirectionalParticleWidth())
-    fg.linkDirectionalParticleColor(fg.linkDirectionalParticleColor())
+    try { fg.refresh() } catch (e) { /* older versions: accessors re-read on next frame */ }
   }
 
   const flyTo = (pts, dist = 120) => {
@@ -248,7 +247,13 @@ function Scene({ focus, newAppId, interactive, onNodeClick }) {
           st.current.lastInput = performance.now()
           flyTo([n], 90)
         }}
-        onEngineStop={() => snapshot()}
+        onEngineStop={() => {
+          snapshot()
+          if (!st.current.fitted && fgRef.current && data.nodes.length) {
+            st.current.fitted = true
+            try { fgRef.current.zoomToFit(reduceMotion() ? 0 : 1200, 60) } catch { /* ignore */ }
+          }
+        }}
       />
       <div ref={tipRef} className="tooltip" style={{ display: 'none' }}>
         {hover && (<><b style={{ color: hover.type === 'app' ? '#fff' : branchColor(hover.branch || hover.label) }}>{hover.label}</b>

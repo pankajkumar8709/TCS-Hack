@@ -17,7 +17,7 @@ function validate(f) {
   return e
 }
 
-export default function AddForm({ form, setForm, banner, setBanner, flagged, setFlagged, onAdded, setNewAppId, setPrefill, goto }) {
+export default function AddForm({ locked, form, setForm, banner, setBanner, flagged, setFlagged, onAdded, setNewAppId, setPrefill, goto }) {
   const [paste, setPaste] = useState('')
   const [drafting, setDrafting] = useState(false)
   const [draftErr, setDraftErr] = useState('')
@@ -103,6 +103,12 @@ export default function AddForm({ form, setForm, banner, setBanner, flagged, set
         )}
       </AnimatePresence>
 
+      {locked ? (
+        <div className="card glass a-lock" role="status">
+          <div className="a-lock-t"><strong>Contributor access required</strong>
+            <p className="muted">Contributor access required — ask an admin to upgrade your role. You can still use the AI draft box above to prepare a record.</p></div>
+        </div>
+      ) : <>
       <div className="card glass c-fields">
         {F({ k: 'name', label: 'Application name',  ph: 'e.g. Predictive maintenance for wind turbine bearings' })}
         <div className={'c-field' + (errs.branches ? ' c-err' : '')}>
@@ -149,6 +155,7 @@ export default function AddForm({ form, setForm, banner, setBanner, flagged, set
         <button className="btn btn-primary" disabled={busy} onClick={() => submit(false)}>{busy ? <><span className="spinner" /> Saving…</> : 'Add to dataset'}</button>
         <button className="btn btn-ghost" onClick={reset}>Clear form</button>
       </div>
+      </>}
     </div>
   )
 }

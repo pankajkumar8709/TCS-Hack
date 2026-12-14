@@ -1,0 +1,41 @@
+.ch-fab{position:fixed;right:22px;bottom:22px;z-index:900;width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--grad);color:#1a0b02;display:grid;place-items:center;box-shadow:0 0 28px rgba(255,150,30,.55),0 8px 24px rgba(0,0,0,.6);
+  animation:ch-pulse 2.8s ease-in-out infinite}
+.ch-fab:hover{filter:brightness(1.1)}
+.ch-fab:focus-visible,.ch-x:focus-visible,.ch-chip:focus-visible,.ch-send:focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
+@keyframes ch-pulse{0%,100%{box-shadow:0 0 22px rgba(255,150,30,.45),0 8px 24px rgba(0,0,0,.6)}50%{box-shadow:0 0 42px rgba(255,150,30,.85),0 8px 24px rgba(0,0,0,.6)}}
+.ch-panel.ch-panel{position:fixed!important;left:auto!important;right:22px!important;top:88px;bottom:92px;height:auto;max-height:calc(100vh - 180px);z-index:901;width:min(400px,calc(100vw - 24px));margin:0;
+  display:flex;flex-direction:column;overflow:hidden;font-family:var(--font);background:linear-gradient(180deg,rgba(11,26,31,.94),rgba(4,9,12,.96))}
+.ch-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.ch-title{font-weight:700;letter-spacing:.04em;flex:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch-sel{background:rgba(255,235,200,.06);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:4px 6px;font:inherit;font-size:.78rem;max-width:110px}
+.ch-sel option{background:#0b1a1f}
+.ch-x{background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer;border-radius:3px;padding:4px 7px;font:inherit}
+.ch-x:hover{color:var(--text);border-color:var(--border)}
+.ch-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ch-row{display:flex;flex-direction:column;gap:6px;max-width:92%}
+.ch-row.user{align-self:flex-end;align-items:flex-end}
+.ch-bub{padding:9px 12px;border-radius:10px;font-size:.9rem;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+.ch-row.user .ch-bub{background:rgba(25,211,197,.16);border:1px solid rgba(25,211,197,.4)}
+.ch-row.bot .ch-bub{background:rgba(255,255,255,.05);border:1px solid var(--border)}
+.ch-row.nomatch .ch-bub{background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.55)}
+.ch-row.err .ch-bub{background:rgba(224,87,63,.14);border:1px solid rgba(224,87,63,.5)}
+.ch-cite{display:inline;padding:0 5px;margin:0 1px;border-radius:4px;background:rgba(255,176,32,.2);color:#ffd9a0;font-size:.78rem;font-weight:600}
+.ch-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ch-chip{font:inherit;font-size:.78rem;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:999px;padding:4px 10px;cursor:pointer;text-align:left;transition:background .2s,border-color .2s}
+.ch-chip:hover{background:rgba(255,176,32,.16);border-color:var(--accent)}
+.ch-chip.src{border-color:rgba(25,211,197,.5)}
+.ch-chip.src:hover{background:rgba(25,211,197,.18)}
+.ch-meta{font-size:.68rem;color:var(--muted)}
+.ch-dots{display:inline-flex;gap:4px;padding:4px 0}
+.ch-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:ch-dot 1s infinite ease-in-out}
+.ch-dots i:nth-child(2){animation-delay:.15s}.ch-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ch-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.ch-in{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border);align-items:flex-end}
+.ch-in textarea{flex:1;resize:none;max-height:90px;background:rgba(255,235,200,.05);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:inherit;font-size:.9rem}
+.ch-in textarea:focus{outline:none;border-color:var(--accent3)}
+.ch-send{border:0;border-radius:6px;padding:9px 14px;cursor:pointer;font:inherit;font-weight:700;color:#1a0b02;background:var(--grad)}
+.ch-send:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){.ch-panel.ch-panel{right:0!important;top:0;bottom:0;max-height:none;width:100vw;height:100dvh;border-radius:0}.ch-fab{right:14px;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.ch-fab,.ch-dots i{animation:none}.ch-body{scroll-behavior:auto}}
+

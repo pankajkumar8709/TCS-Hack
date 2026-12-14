@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { api } from '../api.js'
+import { usePermissions } from '../lib/perm.js'
 import { CountUp } from '../components/t-Gauge.jsx'
 import { Curve, Strip, metricsAt, failReason } from '../components/t-EvalCharts.jsx'
 import './t-tools.css'
@@ -8,6 +9,7 @@ import './t-tools.css'
 const TILES = [['hit1', 'Hit@1', '#3ddc97', false], ['hit3', 'Hit@3', '#ffb020', false], ['correct_reject', 'Correct reject', '#ff5a1f', false], ['false_accept', 'False accept', '#ff7a45', true]]
 
 export default function EvalLab() {
+  const { can } = usePermissions()
   const [data, setData] = useState(null)
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
@@ -83,7 +85,7 @@ export default function EvalLab() {
               <span className="badge">balanced acc. {(m.bal * 100).toFixed(1)}%</span>
               <div style={{ flex: 1 }} />
               <button className="btn btn-ghost" onClick={() => setT(data.threshold)}>Reset</button>
-              <button className="btn btn-primary" onClick={save}>Save threshold</button>
+              <button className="btn btn-primary" disabled={!can('threshold:set')} title={can('threshold:set') ? '' : 'Admin only'} onClick={save}>Save threshold</button>
             </div>
             <input id="t-th" type="range" className="t-range" min={min} max={max} step={0.005} value={T} onChange={(e) => setT(+e.target.value)} />
             <Curve pq={pq} min={min} max={max} T={T} saved={data.threshold} onChange={setT} />

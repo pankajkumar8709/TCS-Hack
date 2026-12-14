@@ -1,5 +1,5 @@
 .c-page{max-width:860px;margin:0 auto;padding:8px 4px 60px}
-.c-head{margin-bottom:18px}
+.c-head{margin-bottom:0}
 .c-form,.c-gaps{display:flex;flex-direction:column;gap:14px}
 .c-h3{margin:0 0 4px;font-size:16px}
 .c-small{font-size:12px}
@@ -53,3 +53,4 @@
 .c-empty-ic{font-size:36px;animation:c-float 3.5s ease-in-out infinite}
 @keyframes c-float{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.c-spark,.c-empty-ic{animation:none}.c-chip{transition:none}}
+.c-edit{width:min(640px,100%)!important;max-height:90vh;overflow:auto}.c-edit-body{display:flex;flex-direction:column;gap:10px;margin:10px 0}

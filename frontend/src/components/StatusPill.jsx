@@ -11,12 +11,13 @@ export default function StatusPill() {
     return () => { alive = false; clearInterval(id) }
   }, [])
   const up = !!(m && m.ollama_up)
-  const text = up
-    ? `Ollama · ${m.llm} · ${m.apps} applications · embeddings: ${m.embedding_backend}`
-    : m ? `run: ollama serve · ${m.apps} applications · embeddings: ${m.embedding_backend}` : 'run: ollama serve'
+  const sep = ' \u00b7 '
+  const detail = up
+    ? ['Ollama', m.llm, `${m.apps} applications`, `embeddings: ${m.embedding_backend}`].join(sep)
+    : m ? ['Ollama offline (run: ollama serve)', `${m.apps} applications`, `embeddings: ${m.embedding_backend}`].join(sep) : 'Ollama offline (run: ollama serve)'
   return (
-    <span className={'status-pill ' + (up ? '' : 'down')} role="status" title={text}>
-      <span className="dot" />{text}
+    <span className={'status-pill ' + (up ? '' : 'down')} role="status" title={detail} aria-label={detail}>
+      <span className="dot" /><span className="status-t">{up ? 'AI online' : 'AI offline'}</span>
     </span>
   )
 }

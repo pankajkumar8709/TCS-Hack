@@ -11,6 +11,7 @@ venv/
 node_modules/
 frontend/dist/
 .tmp-*/
+.tmp-*
 *.log
 npm-debug.log*
 
@@ -30,3 +31,9 @@ shot*.png
 .idea/
 .DS_Store
 Thumbs.db
+
+# Auth
+data/users.json
+data/auth_secret.key
+
+data/audit.log.jsonl

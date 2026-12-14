@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { api, BRANCH_COLORS } from '../api.js'
+import { usePermissions } from '../lib/perm.js'
 
 function ago(ts) {
   if (!ts) return ''
@@ -12,6 +13,7 @@ function ago(ts) {
 }
 
 export default function Gaps({ added, onDraft, active }) {
+  const { can } = usePermissions()
   const [items, setItems] = useState(null)
   const [err, setErr] = useState('')
   const [busyKey, setBusyKey] = useState(null)
@@ -74,7 +76,7 @@ export default function Gaps({ added, onDraft, active }) {
       {items?.length > 0 && (
         <div className="row c-actions">
           {confirm ? <><span className="muted">Clear the whole log?</span><button className="btn btn-primary" onClick={clear}>Yes, clear</button><button className="btn btn-ghost" onClick={() => setConfirm(false)}>Cancel</button></>
-            : <button className="btn btn-ghost" onClick={() => setConfirm(true)}>Clear log</button>}
+            : <button className="btn btn-ghost" disabled={!can('gaps:clear')} title={can('gaps:clear') ? '' : 'Admin only'} onClick={() => setConfirm(true)}>Clear log</button>}
         </div>
       )}
     </div>
